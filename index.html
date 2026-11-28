@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradeCalc | Student Grade Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="#" class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            Grade<span>Calc</span>
+        </a>
+
+        <div class="user-area" id="userArea" hidden>
+            <span id="userName"></span>
+            <button id="logoutButton" class="logout-button">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- LOGIN AND REGISTRATION -->
+        <section class="auth-section" id="authSection">
+            <div class="auth-card">
+                <div class="auth-icon">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+
+                <span class="subtitle">STUDENT ACADEMIC SYSTEM</span>
+                <h1 id="authTitle">Selamat Datang</h1>
+                <p id="authDescription">Login untuk menggunakan kalkulator nilai mahasiswa</p>
+
+                <form id="authForm">
+
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input
+                            type="text"
+                            id="username"
+                            placeholder="Masukkan username"
+                            minlength="3"
+                            maxlength="30"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-field">
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Masukkan password"
+                                minlength="6"
+                                required
+                            >
+
+                            <button type="button" id="togglePassword">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="main-button" id="authButton">
+                        Login
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="auth-switch">
+                    <span id="switchText">Belum memiliki akun?</span>
+                    <button type="button" id="switchButton">Registrasi</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- GRADE CALCULATOR -->
+        <section class="calculator-section" id="calculatorSection" hidden>
+            <div class="page-heading">
+                <span class="subtitle">STUDENT ACADEMIC SYSTEM</span>
+                <h1>Kalkulator Nilai Akhir</h1>
+                <p>Hitung nilai akhir mahasiswa berdasarkan tugas, UTS, dan UAS dengan mudah.</p>
+            </div>
+
+            <div class="calculator-grid">
+
+                <!-- INPUT FORM -->
+                <div class="card">
+
+                    <div class="card-heading">
+                        <i class="fa-solid fa-calculator"></i>
+
+                        <div>
+                            <h2>Data Mahasiswa</h2>
+                            <p>Masukkan identitas dan nilai mahasiswa.</p>
+                        </div>
+                    </div>
+
+                    <form id="gradeForm">
+
+                        <div class="form-group">
+                            <label for="studentName">Nama Mahasiswa</label>
+                            <input
+                                type="text"
+                                id="studentName"
+                                placeholder="Masukkan nama mahasiswa"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentNim">NIM</label>
+                            <input
+                                type="text"
+                                id="studentNim"
+                                placeholder="Masukkan NIM"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="assignment">
+                                Nilai Tugas <span>30%</span>
+                            </label>
+
+                            <input
+                                type="number"
+                                id="assignment"
+                                placeholder="0 - 100"
+                                min="0"
+                                max="100"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="uts">
+                                Nilai UTS <span>30%</span>
+                            </label>
+
+                            <input
+                                type="number"
+                                id="uts"
+                                placeholder="0 - 100"
+                                min="0"
+                                max="100"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="uas">
+                                Nilai UAS <span>40%</span>
+                            </label>
+
+                            <input
+                                type="number"
+                                id="uas"
+                                placeholder="0 - 100"
+                                min="0"
+                                max="100"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                        <div class="weight-info">
+                            <i class="fa-solid fa-circle-info"></i>
+                            Total bobot penilaian adalah 100%.
+                        </div>
+
+                        <button type="submit" class="main-button">
+                            Hitung Nilai Akhir
+                            <i class="fa-solid fa-calculator"></i>
+                        </button>
+
+                        <button type="reset" class="reset-button">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            Reset Form
+                        </button>
+                    </form>
+                </div>
+
+                <!-- RESULT -->
+                <div class="card">
+
+                    <div class="card-heading">
+                        <i class="fa-solid fa-chart-column"></i>
+
+                        <div>
+                            <h2>Hasil Perhitungan</h2>
+                            <p>Hasil nilai akhir mahasiswa.</p>
+                        </div>
+                    </div>
+
+                    <div class="empty-result" id="emptyResult">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <h3>Belum Ada Hasil</h3>
+                        <p>Masukkan data mahasiswa untuk melihat hasil perhitungan nilai.</p>
+                    </div>
+
+                    <div id="resultContent" hidden>
+
+                        <div class="student-info">
+                            <small>IDENTITAS MAHASISWA</small>
+                            <h3 id="resultName"></h3>
+                            <p id="resultNim"></p>
+                        </div>
+
+                        <div class="final-score">
+                            <span>NILAI AKHIR</span>
+                            <h2 id="finalScore">0.00</h2>
+                            <div id="gradeLetter" class="grade-badge">A</div>
+                        </div>
+
+                        <div class="status-grid">
+                            <div>
+                                <small>Predikat</small>
+                                <strong id="gradeStatus"></strong>
+                            </div>
+
+                            <div>
+                                <small>Status</small>
+                                <strong id="passStatus"></strong>
+                            </div>
+                        </div>
+
+                        <div class="score-details">
+                            <h3>Rincian Nilai</h3>
+
+                            <div>
+                                <span>Tugas (30%)</span>
+                                <strong id="resultAssignment"></strong>
+                            </div>
+
+                            <div>
+                                <span>UTS (30%)</span>
+                                <strong id="resultUts"></strong>
+                            </div>
+
+                            <div>
+                                <span>UAS (40%)</span>
+                                <strong id="resultUas"></strong>
+                            </div>
+                        </div>
+
+                        <button type="button" id="printButton" class="print-button">
+                            <i class="fa-solid fa-print"></i>
+                            Cetak Hasil
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GRADE INFORMATION -->
+            <div class="grading-card">
+                <h3>Ketentuan Predikat Nilai</h3>
+
+                <div class="grading-list">
+                    <div><strong>A</strong><span>80 - 100</span></div>
+                    <div><strong>B</strong><span>70 - 79</span></div>
+                    <div><strong>C</strong><span>60 - 69</span></div>
+                    <div><strong>D</strong><span>50 - 59</span></div>
+                    <div><strong>E</strong><span>0 - 49</span></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer-->
+    <footer><p>© 2026 GradeCalc. Student Grade Calculator.</p></footer>
+
+    <!-- POPUP -->
+    <div class="popup-overlay" id="popup" hidden>
+        <div class="popup-card">
+            <div id="popupIcon" class="popup-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h3 id="popupTitle">Berhasil!</h3>
+            <p id="popupMessage"></p>
+            <button type="button" id="popupButton">OK</button>
+        </div>
+    </div>
+    
+<!--Java Script-->
+    <script src="script.js"></script>
+
+</body>
+</html>
